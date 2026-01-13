@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn English Interjections (Malayalam)</title>
+    <style>
+        :root { --primary: #2c3e50; --secondary: #27ae60; --accent: #e74c3c; --bg: #fdfdfd; }
+        body { font-family: 'Segoe UI', Tahoma, sans-serif; background-color: #f0f2f5; margin: 0; padding: 10px; display: flex; flex-direction: column; align-items: center; }
+        .container { background: white; width: 95%; max-width: 800px; padding: 20px; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+        
+        .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding: 15px; background: #e9ecef; border-radius: 12px; position: sticky; top: 0; z-index: 100; }
+        .nav-btn { padding: 12px 20px; border: none; border-radius: 8px; background: var(--primary); color: white; font-weight: bold; cursor: pointer; transition: 0.3s; }
+        .nav-btn:disabled { background: #bdc3c7; cursor: not-allowed; }
+        .page-info { font-weight: bold; font-size: 1.1em; }
+
+        h1 { text-align: center; color: var(--primary); font-size: 1.8em; }
+        
+        .card { border: 2px solid #f1f1f1; border-radius: 12px; padding: 18px; margin-bottom: 15px; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.02); }
+        .row { display: flex; align-items: center; gap: 15px; margin-bottom: 10px; }
+        .word-text { font-size: 1.6em; font-weight: bold; color: var(--secondary); min-width: 110px; }
+        
+        .meaning-box { flex-grow: 1; border-left: 4px solid var(--accent); padding-left: 12px; }
+        .m-en { font-weight: bold; display: block; color: #333; margin-bottom: 3px; }
+        .m-ml { color: #555; font-size: 0.9em; line-height: 1.4; }
+        
+        .sentence-box { background: #fff5f5; padding: 12px; border-radius: 8px; margin-top: 10px; display: flex; align-items: center; gap: 12px; border: 1px solid #ffe3e3; }
+        .s-content { flex-grow: 1; }
+        .s-en { font-style: italic; font-weight: 500; display: block; margin-bottom: 5px; color: #2d3436; }
+        .s-ml { color: #d35400; font-size: 0.9em; }
+
+        .audio-btn { background: #fff; border: 1px solid #ddd; border-radius: 50%; width: 44px; height: 44px; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 1.3em; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
+        .audio-btn:hover { background: var(--accent); color: white; border-color: var(--accent); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div class="top-nav">
+        <button id="prevBtn" class="nav-btn" onclick="movePage(-1)">← Prev</button>
+        <div class="page-info" id="pageDisplay">Page 1</div>
+        <button id="nextBtn" class="nav-btn" onclick="movePage(1)">Next →</button>
+    </div>
+
+    <h1>English Interjections (English - മലയാളം)</h1>
+    
+    <div id="content"></div>
+</div>
+
+<script>
+    const data = [
+        {w: "Aha", m_en: "Discovery / Understanding", m_ml: "തിരിച്ചറിവ് അല്ലെങ്കിൽ മനസ്സിലാക്കൽ", s_en: "Aha! I found the hidden toy!", s_ml: "ആഹാ! ഒളിപ്പിച്ചു വെച്ച കളിപ്പാട്ടം എനിക്ക് കിട്ടി!"},
+        {w: "Alas", m_en: "Expressing sadness", m_ml: "ദുഃഖം പ്രകടിപ്പിക്കാൻ", s_en: "Alas! The bird flew away.", s_ml: "കഷ്ടം! ആ പക്ഷി പറന്നുപോയി."},
+        {w: "Bingo", m_en: "Exactly right", m_ml: "കൃത്യമായ ഉത്തരം", s_en: "Bingo! You guessed it correctly.", s_ml: "ബിംഗോ! നീ അത് കൃത്യമായി ഊഹിച്ചു."},
+        {w: "Bravo", m_en: "Well done", m_ml: "അഭിനന്ദനം / മിടുക്ക്", s_en: "Bravo! You won the race!", s_ml: "സബാഷ്! നീ ഓട്ടമത്സരത്തിൽ ജയിച്ചു!"},
+        {w: "Brrr", m_en: "Very cold", m_ml: "ശക്തമായ തണുപ്പ്", s_en: "Brrr! The water is freezing!", s_ml: "അബ്ബാ! വെള്ളത്തിന് നല്ല തണുപ്പാണ്!"},
+        {w: "Darn", m_en: "Slightly annoyed", m_ml: "ചെറിയ ദേഷ്യം അല്ലെങ്കിൽ നിരാശ", s_en: "Darn! I missed the bus.", s_ml: "കഷ്ടം! എനിക്ക് ബസ് നഷ്ടമായി."},
+        {w: "Eek", m_en: "Sudden fear", m_ml: "പെട്ടെന്നുള്ള പേടി", s_en: "Eek! A tiny mouse!", s_ml: "ഈക്! ഒരു ചെറിയ എലി!"},
+        {w: "Eureka", m_en: "Discovery joy", m_ml: "കണ്ടെത്തിയ സന്തോഷം", s_en: "Eureka! I solved the sum.", s_ml: "യൂറേക്കാ! ഞാൻ ഈ കണക്ക് പരിഹരിച്ചു."},
+        {w: "Gosh", m_en: "Surprise", m_ml: "അത്ഭുതം", s_en: "Gosh! You are so tall now.", s_ml: "എന്റെ ദൈവമേ! നീ ഇപ്പോൾ ഇത്ര ഉയരക്കാരനായോ."},
+        {w: "Hello", m_en: "Greeting", m_ml: "അഭിവാദ്യം ചെയ്യുക", s_en: "Hello! How are you?", s_ml: "ഹലോ! നിനക്ക് സുഖമാണോ?"},
+        {w: "Hooray", m_en: "Victory joy", m_ml: "വിജയാഘോഷം", s_en: "Hooray! It is a holiday!", s_ml: "ഹുറേ! ഇന്ന് അവധി ദിവസമാണ്!"},
+        {w: "Hush", m_en: "Be quiet", m_ml: "നിശബ്ദമായിരിക്കുക", s_en: "Hush! The baby is sleeping.", s_ml: "മിണ്ടാതിരിക്കൂ! വാവ ഉറങ്ങുകയാണ്."},
+        {w: "Mmm", m_en: "Tasty food", m_ml: "രുചികരമായ ഭക്ഷണം", s_en: "Mmm! This mango is sweet.", s_ml: "മ്മ്മ്! ഈ മാമ്പഴത്തിന് നല്ല മധുരമുണ്ട്."},
+        {w: "Oops", m_en: "Small mistake", m_ml: "ചെറിയ തെറ്റ്", s_en: "Oops! I spilled the milk.", s_ml: "അയ്യോ! ഞാൻ പാൽ താഴെ കളഞ്ഞു."},
+        {w: "Ouch", m_en: "Sudden pain", m_ml: "പെട്ടെന്നുള്ള വേദന", s_en: "Ouch! The thorn pricked me.", s_ml: "അയ്യോ! എന്റെ കയ്യിൽ മുള്ള് കൊണ്ടു."},
+        {w: "Phew", m_en: "Relief", m_ml: "ആശ്വാസം പ്രകടിപ്പിക്കൽ", s_en: "Phew! The exam is over.", s_ml: "അപ്പാടാ! പരീക്ഷ കഴിഞ്ഞു."},
+        {w: "Shh", m_en: "Silent", m_ml: "മിണ്ടാതിരിക്കാൻ പറയുക", s_en: "Shh! Keep quiet in library.", s_ml: "ഷ്! ലൈബ്രറിയിൽ മിണ്ടാതിരിക്കൂ."},
+        {w: "Tada", m_en: "Show something new", m_ml: "പുതിയത് എന്തെങ്കിലും കാണിക്കാൻ", s_en: "Tada! Look at my new dress!", s_ml: "തടാ! എന്റെ പുതിയ ഉടുപ്പ് കണ്ടോ!"},
+        {w: "Ugh", m_en: "Disgust", m_ml: "അറപ്പ് അല്ലെങ്കിൽ വെറുപ്പ്", s_en: "Ugh! This room is so messy.", s_ml: "ശേ! ഈ മുറി വല്ലാതെ അലങ്കോലമായി കിടക്കുന്നു."},
+        {w: "Wow", m_en: "Amazement", m_ml: "അത്ഭുതം / ആശ്ചര്യം", s_en: "Wow! The rainbow is beautiful.", s_ml: "വൗ! മഴവിൽ കാണാൻ നല്ല ഭംഗിയുണ്ട്."},
+        {w: "Yay", m_en: "Great joy", m_ml: "വലിയ സന്തോഷം", s_en: "Yay! We are going to the park!", s_ml: "യേ! നമ്മൾ പാർക്കിൽ പോകുകയാണ്!"},
+        {w: "Yuck", m_en: "Bad taste", m_ml: "മോശം രുചി / അറപ്പ്", s_en: "Yuck! I don't like this medicine.", s_ml: "ശേ! എനിക്ക് ഈ മരുന്ന് ഇഷ്ടമല്ല."},
+        {w: "Yum", m_en: "Delicious", m_ml: "നല്ല രുചി", s_en: "Yum! The ice cream is great.", s_ml: "യം! ഐസ്ക്രീം നല്ല രുചിയുണ്ട്."},
+        {w: "Yikes", m_en: "Shock or fear", m_ml: "ഞെട്ടൽ അല്ലെങ്കിൽ പേടി", s_en: "Yikes! That is a big dog.", s_ml: "അമ്മോ! അതൊരു വലിയ നായയാണല്ലോ."},
+        {w: "Whoops", m_en: "Clumsy mistake", m_ml: "അറിയാതെ പറ്റിയ തെറ്റ്", s_en: "Whoops! I dropped my hat.", s_ml: "അയ്യോ! എന്റെ തൊപ്പി താഴെ വീണു."},
+        {w: "Ah", m_en: "Relaxation", m_ml: "ആശ്വാസം", s_en: "Ah! This chair is comfy.", s_ml: "ആ! ഈ കസേര നല്ല സുഖമുള്ളതാണ്."},
+        {w: "Aw", m_en: "Something cute", m_ml: "വാത്സല്യം / കൗതുകം", s_en: "Aw! The kitten is so cute.", s_ml: "ആ! ആ പൂച്ചക്കുട്ടി എന്ത് സുന്ദരമാണ്."},
+        {w: "Bah", m_en: "Annoyance", m_ml: "വിരക്തി / താൽപ്പര്യമില്ലായ്മ", s_en: "Bah! I don't want to go.", s_ml: "ശേ! എനിക്ക് പോകാൻ താൽപ്പര്യമില്ല."},
+        {w: "Doh", m_en: "Stupid mistake", m_ml: "മണ്ടത്തരമായ തെറ്റ്", s_en: "Doh! I forgot my keys.", s_ml: "അയ്യോ! ഞാൻ എന്റെ താക്കോൽ മറന്നുപോയി."},
+        {w: "Eh", m_en: "Asking for confirmation", m_ml: "അല്ലേ? എന്ന് ചോദിക്കാൻ", s_en: "It is cold today, eh?", s_ml: "ഇന്ന് നല്ല തണുപ്പുണ്ട്, അല്ലേ?"}
+    ];
+
+    let currentPage = 1;
+    const itemsPerPage = 5;
+
+    function render() {
+        const div = document.getElementById('content');
+        div.innerHTML = '';
+        const start = (currentPage - 1) * itemsPerPage;
+        const pageData = data.slice(start, start + itemsPerPage);
+
+        pageData.forEach(item => {
+            div.innerHTML += `
+                <div class="card">
+                    <div class="row">
+                        <div class="word-text">${item.w}</div>
+                        <button class="audio-btn" onclick="say('${item.w}')">🔊</button>
+                        <div class="meaning-box">
+                            <span class="m-en">${item.m_en}</span>
+                            <span class="m-ml">${item.m_ml}</span>
+                        </div>
+                    </div>
+                    <div class="sentence-box">
+                        <button class="audio-btn" onclick="say('${item.s_en.replace(/'/g, "\\'")}')">🔈</button>
+                        <div class="s-content">
+                            <span class="s-en">"${item.s_en}"</span>
+                            <span class="s-ml">${item.s_ml}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+        });
+
+        const totalPages = Math.ceil(data.length / itemsPerPage);
+        document.getElementById('pageDisplay').innerText = `Page ${currentPage} of ${totalPages}`;
+        document.getElementById('prevBtn').disabled = (currentPage === 1);
+        document.getElementById('nextBtn').disabled = (currentPage >= totalPages);
+    }
+
+    function movePage(n) {
+        currentPage += n;
+        render();
+        window.scrollTo(0,0);
+    }
+
+    function say(txt) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(txt);
+        utterance.lang = 'en-US';
+        utterance.rate = 0.8;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    render();
+</script>
+</body>
+</html>
